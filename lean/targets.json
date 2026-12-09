@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-075642-FE8A-ManeConjecture66NegativeIndexAttainment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Determine whether the equality asserted in the second sentence of Conjecture 6.6 holds for every pair of integers $k\\ge 3$ and $s\\ge 1$:\n$$\n\\zeta_{-sk,k}=s.\n$$\nFor $n<0$, the remainder is $r_{n,k}=(|n|+1)\\bmod k$. The indices $n=-sk$ with $s\\ge 1$ are exactly those with $r_{n,k}=1$. At such an index the proposed upper bound $\\lfloor |n|/k\\rfloor$ equals $s$.",
+          "title": "Mane’s Conjecture 6.6 on root-amplitude attainment at negative multiples of k",
+          "value": "The equality would identify the largest nonzero complex root modulus, raised to the kth power, with the quotient |n|/k at every negative multiple of k. It would specify where the proposed upper bound is attained."
+        },
+        "zh": {
+          "statement": "判定猜想 6.6 第二句的下列等式是否对所有整数 $k\\ge 3$ 和 $s\\ge 1$ 成立：\n$$\n\\zeta_{-sk,k}=s.\n$$\n当 $n<0$ 时，余数为 $r_{n,k}=(|n|+1)\\bmod k$。满足 $r_{n,k}=1$ 的下标恰好是 $n=-sk$，其中 $s\\ge 1$。在这些下标处，所提出的上界 $\\lfloor |n|/k\\rfloor$ 等于 $s$。",
+          "title": "Mane 关于下标为 k 的负整数倍时根幅达到上界的猜想 6.6",
+          "value": "该等式断言，在每个 k 的负整数倍下标处，模最大的非零复根的模的 k 次幂等于商 |n|/k。这给出所提出上界应当取等号的位置。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. R. Mane"
+        ],
+        "locator": "arXiv:2507.11596v4, §6, p. 20, Conjecture 6.6, second sentence. See p. 2, (1.2)–(1.4b), and p. 19 for the definitions. See §3.1, p. 10, consequence 2 of (3.2) for the source identity at n = −k.",
+        "path": "README.md",
+        "prior_credit": "S. R. Mane proposed the equality and derived F_{−k,k}(x) = −x in §3.1, p. 10. By the p. 19 convention this gives ζ_{−k,k} = 0, refuting the printed attainment clause at s = 1. TrureTuring contributors give a formal disproof using a nonzero polynomial with nonzero complex roots at k = 3 and s = 5, where ζ_{−15,3} < 5.",
+        "revision": "3a299990e424d3016db317aa5a945535e846b036",
+        "sha256": "3ca703939d0793d944dac0748044abc036e982dca3fc70d115af47b13e711cd6"
+      },
+      "state": "preparing",
+      "target_digest": "f0eeb702ecfba9935807dc774b5dd913db8d7709454e2340022a60eb530567a4"
+    }
+  }
 }
