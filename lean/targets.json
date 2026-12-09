@@ -24,6 +24,30 @@
           "value": "该等式断言，在每个 k 的负整数倍下标处，模最大的非零复根的模的 k 次幂等于商 |n|/k。这给出所提出上界应当取等号的位置。"
         }
       },
+      "review": {
+        "boundary_cases": "The source includes s = 1. Page 10, item 2 after (3.2), gives F₋ₖ,ₖ = −X. Its only complex root is zero, so the p. 19 convention gives amplitude zero. The zero polynomial also gives amplitude zero by real supremum totalization.",
+        "correspondence": {
+          "conclusion": "At n = −sk the proposed bound floor(|n|/k) is s. The target asserts equality with that real value for every such k and s.",
+          "correspondence": "For j : Fin (k−1) let i = k−(j.val+1). The exponent is i and the recursive argument is m−i. The injective ℤ-to-ℂ coefficient map preserves the polynomial, and the nonzero roots agree with the reduced polynomial by (5.1).",
+          "definitions": "Set m = 1−n. For an index n below the initial block, the recursive arguments represent the indices n+k and n+i for 1 ≤ i ≤ k−1. The real supremum of kth powers of nonzero complex root norms gives the source maximum with its two zero conventions.",
+          "hypotheses": "The source ranges over k ≥ 3 and negative integers n with remainder 1. Equation (1.4b) is equivalent in this range to n = −sk for an integer s ≥ 1.",
+          "reviewer": "site-review-tpw1xI2EYWTjkGjzx3a7e9r-9kZk7JleHLuPDfrNpNc",
+          "scope": "The target covers the second sentence of Conjecture 6.6. The general bound, slope ordering, lowest branch, and remainder-zero observation have separate source coordinates. The printed equality is due to Mane. The imported Lean disproof is due to TrureTuring contributors.",
+          "source_statement": "S. R. Mane, Identically vanishing k-generalized Fibonacci polynomials, arXiv:2507.11596v4, §6, Conjecture 6.6, second sentence, p. 20. The source formulas are (1.2)–(1.4b) on p. 2, (5.1) on p. 16 and the amplitude convention on p. 19."
+        },
+        "dependencies": "The target uses Mathlib’s complex polynomial and Cauchy-bound imports. The proposition needs no assumption from Conjectures 6.4 or 6.5. The separate proof PR imports the full-SHA-pinned TrureTuring refutation and is subject to the topic repository’s proof CI.",
+        "domains": "The guarded parameters k and s are natural numbers, n = −sk is an integer, F lies in ℤ[X], and the complex root norm and resulting amplitude lie in ℝ.",
+        "evidence": {
+          "audit_sha256": "795672d615ad578b8ce6d5326681fd6062c86727d26e0632b93360143f1387ae",
+          "owner_pull_request": 1,
+          "proposal_sha256": "be680baa47b6f2d9eee1fabacbdaa6e0efb707590c47c02853f5ce211b144353"
+        },
+        "nonvacuity": "Every k ≥ 3 has the admissible index −k. The witness k = 3 and s = 5 has a nonzero polynomial with a finite nonempty amplitude set and a maximum below 5.",
+        "preparer": "site-publication-3a299990e424d3016db317aa5a945535e846b036",
+        "reviewer": "site-review-tpw1xI2EYWTjkGjzx3a7e9r-9kZk7JleHLuPDfrNpNc",
+        "source_sha256": "3ca703939d0793d944dac0748044abc036e982dca3fc70d115af47b13e711cd6",
+        "target_digest": "f0eeb702ecfba9935807dc774b5dd913db8d7709454e2340022a60eb530567a4"
+      },
       "source": {
         "authors": [
           "S. R. Mane"
@@ -34,7 +58,7 @@
         "revision": "3a299990e424d3016db317aa5a945535e846b036",
         "sha256": "3ca703939d0793d944dac0748044abc036e982dca3fc70d115af47b13e711cd6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f0eeb702ecfba9935807dc774b5dd913db8d7709454e2340022a60eb530567a4"
     }
   }

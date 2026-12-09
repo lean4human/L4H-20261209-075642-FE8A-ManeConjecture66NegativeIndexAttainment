@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both n = 0 and n = 2−k are in the zero block. Its next lower neighbor n = 1−k has m = k and takes the recurrence branch.",
+      "clause": "initial-values",
+      "conclusion": "The first two branches give the constant polynomial 1 at n = 1 and the zero polynomial throughout the source's zero block.",
+      "definitions": "Under m = 1 − n, the index n = 1 becomes m = 0 and the integer block −(k−2) through 0 becomes 1 ≤ m ≤ k−1.",
+      "dependencies": "These branches use the natural-number indexing and the zero and unit of Polynomial ℤ. The initial values are those on PDF p. 2.",
+      "hypotheses": "The target guard k ≥ 3 rules out the k = 0 totalization. For positive m and admissible k, the zero branch has precisely m < k.",
+      "nonvacuity": "At k = 3 the three initial values are F₁ = 1 and F₀ = F₋₁ = 0. The next value F₋₂ = 1 follows from the backward step.",
+      "quantifiers": "The initial values apply for each integer k at least 3 and each index in the indicated initial block.",
+      "scope_and_credit": "Mane follows the Hoggatt–Bicknell R-Bonacci recurrence on p. 2. The frozen implementation credits the pinned TrureTuring definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = k the first term reads m = 0 and all sum indices lie in 1 through k−1. This yields F at n = 1−k equal to 1.",
+      "clause": "backward-recurrence",
+      "conclusion": "The first recursive term represents F at n+k. Subtracting the reindexed sum with weights X to the power i gives exactly equation (1.3).",
+      "definitions": "Put i = k − (j.val + 1). As j runs through Fin (k−1), i runs through 1 through k−1. Then F at n+i has shifted index m−i = m−k+(j.val+1).",
+      "dependencies": "The forward formula has coefficient 1 on F at n−k, so solving for the last term gives the backward rule over ℤ[X] with no division.",
+      "hypotheses": "The active branch has m ≥ k and k ≥ 3 in the target. The natural subtractions in the recursive indices and exponent are exact in that range.",
+      "nonvacuity": "At the next step m = k+1, the i = 1 term uses F at 1−k equal to 1, and the initial block supplies zeros for all remaining terms. This yields −X.",
+      "quantifiers": "For each admissible k this branch determines every term at n ≤ 1−k, equivalently every natural m ≥ k.",
+      "scope_and_credit": "The recurrences are equations (1.2) and (1.3) on p. 2. The frozen Lean function implements the backward range with the credited TrureTuring indexing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty image has real supremum zero. For the zero polynomial all nonzero complex numbers qualify, and their kth-power norms are unbounded for k ≥ 3, so the real supremum is again zero.",
+      "clause": "complex-root-amplitude",
+      "conclusion": "The image uses the real values ‖z‖ᵏ. When nonempty for a nonzero polynomial it is finite, and the real supremum equals its maximum.",
+      "definitions": "The coefficient map ℤ → ℂ is injective and transports polynomial evaluation to ℂ. For z ≠ 0, the factorization F = xʳP(xᵏ) in (5.1) gives F(z)=0 exactly when P(zᵏ)=0.",
+      "dependencies": "Mathlib supplies the complex norm, polynomial mapping and evaluation, finite roots for a nonzero polynomial, and Real.sSup_empty and Real.sSup_of_not_bddAbove.",
+      "hypotheses": "The ordinary maximum uses a nonzero polynomial with a nonzero complex root. The totalization addresses the two exceptional cases specified on p. 19.",
+      "nonvacuity": "At k = 3 and s = 5, F₋₁₅,₃ is a nonzero polynomial with nonzero complex roots. At s = 1 the polynomial −X has an empty nonzero-root set.",
+      "quantifiers": "For each admissible k and selected integer index, the comprehension ranges over every complex root with z ≠ 0.",
+      "scope_and_credit": "Mane defines the amplitude and the two zero conventions on p. 19. The formulation using a real supremum follows the credited pinned TrureTuring module.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least s is 1 and gives n = −k. The guard excludes s = 0, which would give n = 0 even though the remainder formula there also gives 1.",
+      "clause": "negative-multiple-index",
+      "conclusion": "The Lean index is −sk, and manePolynomial evaluates the backward recurrence at m = (1−n).toNat. For this index m = 1+sk.",
+      "definitions": "Equation (1.4b) gives r = (|n|+1) mod k for n < 0. Thus r = 1 exactly when k divides |n|, yielding the signed index −sk and quotient s.",
+      "dependencies": "Euclidean division, equation (1.4b) and the condition n < 0 give the parametrization before any statement about roots is used.",
+      "hypotheses": "For k ≥ 3 the remainder 1 is in the standard range. Since n is strictly negative, the quotient s is positive and the natural product is cast to ℤ before taking its negative.",
+      "nonvacuity": "The residue class is realized by n = −k for every admissible k, and k = 3, s = 5 gives n = −15, with |n|+1 congruent to 1 modulo 3.",
+      "quantifiers": "The source chooses every negative integer n of remainder 1 for each integer k ≥ 3. The equivalent Lean range runs over every natural s ≥ 1.",
+      "scope_and_credit": "Equation (1.4b) is on p. 2. The parenthesis in Mane's Conjecture 6.6 second sentence on p. 20 gives the same negative-multiple parametrization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At s = 1 the equation would read 0 = 1, by the identity F₋ₖ,ₖ = −X from p. 10 and the amplitude convention on p. 19.",
+      "clause": "attainment-equality",
+      "conclusion": "The frozen proposition is the positive equality ζ₋ₛₖ,ₖ = s for all guarded pairs, because the proposed floor at those indices is s.",
+      "definitions": "The left-hand side is the real maximum nonzero-root amplitude with the paper's zero convention. The right-hand side is the natural quotient s viewed in ℝ.",
+      "dependencies": "The statement uses the frozen recurrence and amplitude definitions. Its disproof transports the pinned TrureTuring negation through the strong-induction equality of the recurrences.",
+      "hypotheses": "The hypotheses are precisely k ≥ 3 and s ≥ 1 after eliminating the negative index and remainder condition. They include the printed s = 1 case.",
+      "nonvacuity": "The independent witness k = 3 and s = 5 belongs to the quantified domain and has a finite nonempty amplitude set whose maximum is strictly below 5.",
+      "quantifiers": "The theorem under review universally binds k ≥ 3 and then s ≥ 1. Positive integer domains are represented by the guarded natural-number binders.",
+      "scope_and_credit": "Mane proposed the equality and derived the polynomial identity that implies the s = 1 counterexample. TrureTuring contributors supplied the nondegenerate formal refutation at k = 3 and s = 5. The universal bound and branch behavior are separate claims.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "be680baa47b6f2d9eee1fabacbdaa6e0efb707590c47c02853f5ce211b144353",
+  "repository": "lean4human/L4H-20261209-075642-FE8A-ManeConjecture66NegativeIndexAttainment",
+  "reviewer_operation": "site-review-tpw1xI2EYWTjkGjzx3a7e9r-9kZk7JleHLuPDfrNpNc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second sentence of Conjecture 6.6 on p. 20 says the bound is attained whenever the remainder is 1, explicitly writing n = −sk with s ≥ 1. Equation (1.4b) gives precisely this index class and the floor equals s there. The frozen README and Lean target cover the initial values and unique backward recurrence on p. 2 and the nonzero complex root amplitude and both zero conventions on p. 19. Equation (5.1) identifies the reduced polynomial’s nonzero roots with those of the full polynomial. The target retains every k ≥ 3 and s ≥ 1 and the positive conclusion. Mane’s p. 10 identity implies the failure at s = 1. The fixed TrureTuring result supplies an independent nondegenerate counterexample. The separate bound and branch claims are outside the selected sentence.",
+  "source_digest": "3ca703939d0793d944dac0748044abc036e982dca3fc70d115af47b13e711cd6",
+  "target_id": "proposition"
+}
